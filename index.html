@@ -1377,6 +1377,46 @@
           body[data-dip="trungthu"] .m-long { display: inline; }
           body[data-buoi="trua"] .m-kinh { display: inline; }
           #meo.ngu-tam .m-kinh { display: none; }
+
+          /* ===== Cá voi, cá mập, bò và gấu trong bể cá ===== */
+          .voi { transform-box: fill-box; transform-origin: center; animation: voiBoi 50s linear infinite; }
+          .map { transform-box: fill-box; transform-origin: center; animation: mapBoi 12s linear infinite; }
+          @keyframes voiBoi { 0% { transform: translateX(30px) scaleX(1); } 48% { transform: translateX(100px) scaleX(1); } 50% { transform: translateX(100px) scaleX(-1); } 98% { transform: translateX(30px) scaleX(-1); } 100% { transform: translateX(30px) scaleX(1); } }
+          @keyframes mapBoi { 0% { transform: translateX(24px) scaleX(1); } 48% { transform: translateX(106px) scaleX(1); } 50% { transform: translateX(106px) scaleX(-1); } 98% { transform: translateX(24px) scaleX(-1); } 100% { transform: translateX(24px) scaleX(1); } }
+          .ho-ca.co-map .ca-boi { animation-duration: 6.5s !important; }
+
+          /* ===== Con dấu, bóng đổ theo giờ, vào trang, chim, sao băng, mèo vồ chuột, dịp riêng ===== */
+          #danh-sach li { position: relative; }
+          .dau-moc { position: absolute; right: 170px; top: 50%; transform: translateY(-50%) rotate(-7deg); padding: 1px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+                     color: #c0392b; border: 2px solid #c0392b; border-radius: 4px; opacity: 0.55; pointer-events: none; mix-blend-mode: multiply; }
+          body.dark .dau-moc { color: #e4655a; border-color: #e4655a; mix-blend-mode: normal; }
+          .dau-moc.moi { animation: datDau 0.5s cubic-bezier(0.2, 1.5, 0.4, 1); }
+          @keyframes datDau { 0% { opacity: 0; transform: translateY(-50%) rotate(-7deg) scale(2.6); } 60% { opacity: 0.9; transform: translateY(-50%) rotate(-7deg) scale(0.92); } 100% { opacity: 0.55; transform: translateY(-50%) rotate(-7deg) scale(1); } }
+          @media (max-width: 640px) { .dau-moc { display: none; } }
+          .dau-lon { position: absolute; top: 96px; right: 48px; z-index: 5; padding: 6px 14px; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: 0.12em; line-height: 1.2;
+                     color: #c0392b; border: 4px solid #c0392b; border-radius: 8px; pointer-events: none; transform: rotate(-12deg); animation: datDauLon 4.6s ease forwards; }
+          body.dark .dau-lon { color: #e4655a; border-color: #e4655a; }
+          @keyframes datDauLon { 0% { opacity: 0; transform: rotate(-12deg) scale(3); } 8% { opacity: 0.9; transform: rotate(-12deg) scale(0.95); } 14% { transform: rotate(-12deg) scale(1); } 80% { opacity: 0.9; } 100% { opacity: 0; transform: rotate(-12deg) scale(1); } }
+
+          .container { box-shadow: var(--bong-x, 0px) 14px 34px rgba(60, 40, 20, 0.16), inset 0 0 0 1px var(--vien, transparent); transition: box-shadow 2s; animation: vaoTrang 0.9s ease backwards; }
+          body.dark .container { box-shadow: var(--bong-x, 0px) 14px 34px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--vien, transparent); }
+          @keyframes vaoTrang { from { opacity: 0; transform: translateY(28px); } }
+          .desk-side > * { animation: hienDan 0.8s ease backwards; animation-delay: calc(var(--i, 0) * 110ms + 0.35s); }
+          @keyframes hienDan { from { opacity: 0; transform: translateY(14px); } }
+
+          .chim-ban { position: absolute; left: 60%; bottom: -1px; width: 24%; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; pointer-events: none; }
+          .chim-ban.hien { opacity: 1; transform: none; }
+          .chim-dau { transform-origin: 22px 11px; animation: nghieng 3.2s ease-in-out infinite; }
+          @keyframes nghieng { 0%, 100% { rotate: 0deg; } 30% { rotate: -14deg; } 60% { rotate: 10deg; } }
+          body.dang-hat .chim-ban.hien:not(.bay) { animation: chimNhun 0.4s ease-in-out infinite alternate; }
+          @keyframes chimNhun { to { transform: translateY(-3px); } }
+          .chim-ban.bay { animation: chimBay 0.9s ease-in forwards; }
+          @keyframes chimBay { to { opacity: 0; transform: translate(60px, -70px) rotate(-18deg); } }
+          .sao-bang { position: absolute; top: 14%; left: 70%; width: 30%; height: 2px; opacity: 0; background: linear-gradient(90deg, #fff, rgba(255,255,255,0)); transform: rotate(-30deg); }
+          .sao-bang.bay { animation: saoBang 1s ease-out; }
+          @keyframes saoBang { 0% { opacity: 1; transform: rotate(-30deg) translateX(0); } 100% { opacity: 0; transform: rotate(-30deg) translateX(-120px); } }
+
+
       </style>
   </head>
   <body>
@@ -1388,7 +1428,8 @@
         <div class="desk-side desk-left">
             
             <div class="cs-wrap">
-                <div class="cua-so tuong-tac" id="cua-so"><div class="cs-troi"><div class="cs-sao"></div><i class="cs-mat" id="cs-mat"></i><i class="cs-may m1"></i><i class="cs-may m2"></i></div><div class="cs-khung"></div></div>
+                <div class="cua-so tuong-tac" id="cua-so"><div class="cs-troi"><div class="cs-sao"></div><i class="cs-mat" id="cs-mat"></i><i class="cs-may m1"></i><i class="cs-may m2"></i><i class="sao-bang" id="sao-bang"></i></div><div class="cs-khung"></div>
+                <svg class="chim-ban" id="chim-ban" viewBox="0 0 30 26" aria-hidden="true"><path d="M5 14L-2 10L4 18z" fill="#4f7fb8"/><ellipse cx="14" cy="16" rx="9" ry="6.5" fill="#6fa3d8"/><ellipse cx="14" cy="19" rx="6" ry="3.6" fill="#f2f7fc"/><path d="M8 14q5-5 11 0q-5 3-11 0z" fill="#4f7fb8"/><g class="chim-dau"><circle cx="22" cy="10" r="5" fill="#6fa3d8"/><path d="M26.5 9.5L30 10.8L26.6 12z" fill="#f2a93b"/><circle cx="23.6" cy="9" r="1" fill="#1d2b3a"/></g><path d="M11 22v3M16 22v3" stroke="#a8864b" stroke-width="1.2" stroke-linecap="round"/></svg></div>
             </div>
             <div class="ho-ca tuong-tac" onclick="choCaAn()"><svg viewBox="0 0 130 86"><title>Bể cá</title>
 <defs><linearGradient id="gNuoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f2" stop-opacity=".55"/><stop offset="1" stop-color="#7fc4dc" stop-opacity=".8"/></linearGradient></defs>
@@ -1396,6 +1437,7 @@
 <rect x="4" y="68" width="122" height="12" rx="6" fill="#e6d3a8"/>
 <path class="rong" d="M20 70c-3-10 3-14 0-24M26 70c3-8-2-12 1-20M108 70c3-9-2-13 1-22" stroke="#6bb88a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 <g id="ca-ds"></g><g id="ca-bot"></g>
+<g id="ca-lon"></g>
 <rect x="4" y="8" width="122" height="72" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".6"/>
 <path d="M12 16v26" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg></div><div class="desk-row"><div class="pol tuong-tac" id="pol-1" style="transform:rotate(-5deg)"></div><div class="pol tuong-tac" id="pol-2" style="transform:rotate(4deg)"></div></div>
             <div class="desk-row"><div class="meo-wrap"><div class="meo-noi" id="meo-noi"></div><svg class="deco deco-meo tuong-tac" id="meo" onclick="meoCham()" viewBox="0 0 130 92"><title>Mèo</title>
@@ -2253,6 +2295,12 @@
               let noiDung = document.createElement("div");
               noiDung.className = "noi-dung-task";
               if (item.hoànThành) noiDung.classList.add("hoan-thanh");
+              if (item.hoànThành) {
+                  const dau = document.createElement("span");
+                  dau.className = "dau-moc" + (idVuaXong.has(item.id) ? " moi" : "");
+                  dau.textContent = "ĐÃ XONG";
+                  li.appendChild(dau);
+              }
               if (item.hoànThành && idVuaXong.has(item.id)) { li.classList.add("vua-xong"); idVuaXong.delete(item.id); }
 
               let tenSpan = document.createElement("span");
@@ -2559,7 +2607,7 @@
               let hoànThành = daDuocLoc.filter(item => item.hoànThành).length;
               let chuaXong  = tatCa - hoànThành;
               let phanTram  = tatCa === 0 ? 0 : Math.round((hoànThành / tatCa) * 100);
-              if (phanTram === 100 && tatCa > 0 && tatCaTruoc === tatCa && phanTramTruoc !== null && phanTramTruoc < 100) { confetti(); meoVuon(); meoNoi("Xong hết task hôm nay rồi! Nghỉ ngơi thôi nào.", 6000); lacLo(); caVui(5000); cayNhich(); }
+              if (phanTram === 100 && tatCa > 0 && tatCaTruoc === tatCa && phanTramTruoc !== null && phanTramTruoc < 100) { confetti(); meoVuon(); meoNoi("Xong hết task hôm nay rồi! Nghỉ ngơi thôi nào.", 6000); lacLo(); caVui(5000); cayNhich(); dauLon(); }
               tatCaTruoc = tatCa; phanTramTruoc = phanTram;
               capNhatCay(tatCa, phanTram);
               ghiNgayXong();
@@ -3513,6 +3561,9 @@
               mat.classList.toggle("trang", !ngay);
               mat.style.left = (12 + 76 * t) + "%";
               mat.style.top = (78 - 58 * Math.sin(Math.PI * t)) + "%";
+              const bd = document.body.style;   // bóng của tờ giấy đổ ngược hướng mặt trời; mép giấy lạnh lúc sáng, ấm lúc chiều
+              bd.setProperty("--bong-x", ((0.5 - t) * (ngay ? 28 : 0)).toFixed(1) + "px");
+              bd.setProperty("--vien", ngay ? (t < 0.25 ? "rgba(150,190,255,0.3)" : t > 0.7 ? "rgba(255,160,80,0.35)" : "rgba(255,255,255,0)") : "rgba(120,140,210,0.18)");
           }
 
           // ---- Mèo ----
@@ -3668,6 +3719,7 @@
               if (am.ctx) { try { am.ctx.close(); } catch (e) {} am.ctx = null; }
               const b = document.getElementById("am-chim"); if (b) b.classList.remove("bat");
               const dia = document.getElementById("dia"); if (dia) dia.classList.remove("quay");
+              document.body.classList.remove("dang-hat");
           }
           function amBat(loai) {
               if (am.loai === loai) { amDung(); return; }
@@ -3691,6 +3743,7 @@
               })();
               document.getElementById("am-chim").classList.add("bat");
               document.getElementById("dia").classList.add("quay");
+              document.body.classList.add("dang-hat");
           }
           function amVol(v) { am.vol = v / 100; if (am.master) am.master.gain.value = am.vol; }
 
@@ -3821,6 +3874,7 @@
               g.innerHTML = h;
               const t = document.querySelector(".ho-ca title");
               if (t) t.textContent = "Bể cá: " + (st.ca - st.ngu) + " con đang bơi" + (st.ngu ? ", " + st.ngu + " con đang ngủ" : "") + (st.tong ? " · " + st.tong + " ngày xong hết" : "");
+              capNhatCaLon();
           }
 
 
@@ -3901,7 +3955,14 @@
           function hgLat() { pulse("hg", "lat", 900); }
 
           // ---- Bữa tiệc khi xong task: cây nhích lớn, cá bơi nhanh (mèo, bi, sách đã có sẵn) ----
-          function tiecXong() { cayNhich(); caVui(2500); }
+          function tiecXong() {
+              cayNhich(); caVui(2500); chimBay();
+              if (document.body.dataset.buoi === "toi") {
+                  saoBang();
+                  const uoc = ["Có sao băng kìa, ước đi!", "Ước gì... mai cũng xong hết việc.", "Sao băng! Thì thầm điều ước nhé."];
+                  meoNoi(uoc[Math.floor(Math.random() * uoc.length)], 5000);
+              }
+          }
 
           // ---- Giờ ngủ (21h - 5h): đom đóm nhiều hơn, màn hình ấm dịu, thông báo nhỏ lại; đúng 21h mèo ngáp và đèn bàn tự bật chế độ tối ----
           let gioNguHT = null;
@@ -4003,8 +4064,95 @@
               if (t) { t.pomo = (t.pomo || 0) + 1; luuDuLieu(); veGiaoDien(); }
           }
 
+          // ---- Cá voi (chuỗi ngày xong hết task dài) và cá mập (dồn nhiều task quá hạn) ----
+          let caLonKey = "";
+          function chuoiNgay() {
+              chuanBeCa();
+              const d = new Date(layNgayHomNay() + "T00:00:00"), hom = beCa.ds[khoaNgay(d)];
+              if (!(hom && !hom.huy)) d.setDate(d.getDate() - 1);   // hôm nay chưa xong thì tính chuỗi tới hôm qua
+              let n = 0;
+              while (n < 800) {
+                  const r = beCa.ds[khoaNgay(d)];
+                  if (!(r && !r.huy)) break;
+                  n++; d.setDate(d.getDate() - 1);
+              }
+              return n;
+          }
+          function soQuaHan() {
+              const hn = layNgayHomNay();
+              return danhSachData.filter(function(t) {
+                  const k = toDateKeyFromDeadline(t.deadline);
+                  return !t.luuTru && !t.hoànThành && k && k < hn;
+              }).length;
+          }
+          function capNhatCaLon() {
+              const g = document.getElementById("ca-lon");
+              if (!g) return;
+              const chuoi = chuoiNgay(), qh = soQuaHan();
+              const voi = chuoi >= 14 ? 2 : chuoi >= 7 ? 1 : 0, map = qh >= 3;
+              const hoCa = document.querySelector(".ho-ca");
+                            if (hoCa) hoCa.classList.toggle("co-map", map);
+              const key = voi + "|" + map + "|" + (voi ? chuoi : 0) + "|" + (map ? qh : 0);
+              if (key === caLonKey) return;   // không đổi thì không vẽ lại, tránh cá bị giật
+              caLonKey = key;
+              let h = "";
+              if (voi) h += '<g transform="translate(0,38)"><g class="voi" style="animation-duration:' + (voi === 2 ? 40 : 52) + 's"><title>Cá voi: chuỗi ' + chuoi + ' ngày xong hết task</title>' +
+                  '<g transform="scale(' + (voi === 2 ? 1.15 : 1) + ')"><ellipse cx="0" cy="0" rx="16" ry="8" fill="#5b7fa6"/><path d="M-14 0L-25 -7L-21 0L-25 7z" fill="#5b7fa6"/><path d="M-10 3Q0 8 14 3Q10 8 0 8.4Q-8 8 -10 3z" fill="#cfe0f0"/><circle cx="10" cy="-2" r="1.3" fill="#1d2b3a"/></g></g></g>';
+              if (map) h += '<g transform="translate(0,56)"><g class="map"><title>Cá mập: đang dồn ' + qh + ' task quá hạn</title>' +
+                  '<ellipse cx="0" cy="0" rx="12" ry="5" fill="#7d8794"/><path d="M-1 -4L3 -11L6 -4z" fill="#6a7380"/><path d="M-11 0L-19 -6L-15.5 0L-19 6z" fill="#7d8794"/><path d="M-6 2.5Q2 5.5 10 2.5Q6 5 0 5.2Q-5 5 -6 2.5z" fill="#e8edf2"/><circle cx="7" cy="-1.5" r="1" fill="#1d2b3a"/><path d="M8.5 1.5q2 .6 3.2 0" stroke="#1d2b3a" stroke-width=".7" fill="none"/></g></g>';
+              g.innerHTML = h;
+          }
+
+          // ---- Con dấu to khi xong hết task hôm nay ----
+          function dauLon() {
+              const ct = document.querySelector(".container");
+              if (!ct) return;
+              const e = document.createElement("div");
+              e.className = "dau-lon"; e.innerHTML = "HOÀN THÀNH<br>HÔM NAY";
+              ct.appendChild(e);
+              setTimeout(() => e.remove(), 4700);
+          }
+
+          // ---- Chim đậu bậu cửa sổ (ban ngày), bay đi khi xong task ----
+          let chimTimer;
+          function henChim() { clearTimeout(chimTimer); chimTimer = setTimeout(chimGhe, 25000 + Math.random() * 40000); }
+          function chimGhe() {
+              const c = document.getElementById("chim-ban");
+              if (c && document.body.dataset.buoi !== "toi" && !c.classList.contains("hien")) {
+                  c.classList.remove("bay"); c.classList.add("hien");
+                  setTimeout(chimBay, 11000 + Math.random() * 6000);
+              }
+              henChim();
+          }
+          function chimBay() {
+              const c = document.getElementById("chim-ban");
+              if (!c || !c.classList.contains("hien") || c.classList.contains("bay")) return;
+              c.classList.add("bay");
+              setTimeout(() => c.classList.remove("hien", "bay"), 950);
+          }
+
+          // ---- Sao băng (buổi tối) ----
+          function saoBang() {
+              const s = document.getElementById("sao-bang");
+              if (!s) return;
+              s.style.top = (8 + Math.random() * 30) + "%"; s.style.left = (45 + Math.random() * 40) + "%";
+              s.classList.remove("bay"); void s.offsetWidth; s.classList.add("bay");
+              setTimeout(() => s.classList.remove("bay"), 1100);
+          }
+          function henSaoBang() {
+              setTimeout(function() { if (document.body.dataset.buoi === "toi") saoBang(); henSaoBang(); }, 30000 + Math.random() * 60000);
+          }
+
+          // ---- Khởi động hiệu ứng vào trang ----
+          function khoiDongMoi() {
+              document.querySelectorAll(".desk-side > *").forEach((e, i) => e.style.setProperty("--i", i));
+              setTimeout(meoVuon, 1600);
+              chimTimer = setTimeout(chimGhe, 6000);
+              henSaoBang();
+          }
+
           donDepHu(); veCuaSo(); veHu(); veSach();
-          taoDomDom(); veDip(); donDepCa(); veCa(); taoBot(); veGioNgu(); meoNhin(); taoThaNgay(); capNhatPomoTong();
+          taoDomDom(); veDip(); donDepCa(); veCa(); taoBot(); veGioNgu(); meoNhin(); taoThaNgay(); capNhatPomoTong(); khoiDongMoi();
           (function() { const c = document.querySelector(".cup-goc"), ct = document.querySelector(".container"); if (c && ct) ct.appendChild(c); })();   // đưa ly cà phê ra làm con trực tiếp của tờ giấy để neo vào góc dưới phải capNhatDen(); setTimeout(meoCanhBao, 1500);
           setInterval(function() { veCuaSo(); veSach(); veCa(); veDip(); veGioNgu(); }, 60 * 1000);
 
@@ -4057,6 +4205,7 @@
               if (typeof window.syncToCloud === "function") window.syncToCloud("todos");
               donDepHu();   // mọi lần lưu (xoá lẻ, xoá hàng loạt, xoá vĩnh viễn, khôi phục file...) đều dọn bi/sách mồ côi
               donDepCa();   // và dọn cá của những ngày không còn đủ task đã xong
+              capNhatCaLon();   // cá mập phụ thuộc số task quá hạn
           }
 
           function nhimEnter(event) {
